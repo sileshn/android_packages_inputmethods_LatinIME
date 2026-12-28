@@ -198,10 +198,17 @@ public final class ResourceUtils {
                             .getInsetsIgnoringVisibility(
                                     WindowInsets.Type.systemBars()
                                             | WindowInsets.Type.displayCutout());
-            return windowMetrics.getBounds().width() - insets.left - insets.right;
+            final int boundsWidth = windowMetrics.getBounds().width();
+            final int width = boundsWidth - insets.left - insets.right;
+            if (width >= 16) {
+                return width;
+            }
+            if (boundsWidth >= 16) {
+                return boundsWidth;
+            }
         }
         final DisplayMetrics dm = context.getResources().getDisplayMetrics();
-        return dm.widthPixels;
+        return Math.max(dm.widthPixels, 16);
     }
 
     public static int getKeyboardHeight(final Resources res, final SettingsValues settingsValues) {
