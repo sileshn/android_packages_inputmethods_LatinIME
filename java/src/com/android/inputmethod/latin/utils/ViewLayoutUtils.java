@@ -59,7 +59,9 @@ public final class ViewLayoutUtils {
         final WindowManager.LayoutParams params = window.getAttributes();
         if (params != null && params.height != layoutHeight) {
             params.height = layoutHeight;
-            window.setAttributes(params);
+            if (window.getDecorView().isAttachedToWindow()) {
+                window.setAttributes(params);
+            }
         }
     }
 
